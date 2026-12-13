@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Muhammad Adrees</title>
+    <meta name="claude:search"
+        content="Portfolio landing page hero section for a full-stack web developer. A centered top navigation pill, a left column with name, tagline, short introduction and buttons, and a right column with a portrait photo. Modern, clean look with an indigo and cyan accent, light and dark themes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #52607a;
+            --line: #e3e7f0;
+            --accent: #4f46e5;
+            --accent2: #06b6d4;
+            --accent-ink: #ffffff;
+            --glow: rgba(79, 70, 229, .18);
+            --head: 'Sora', 'Segoe UI', system-ui, sans-serif;
+            --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0b1020;
+                --surface: #131a2e;
+                --text: #eef2ff;
+                --muted: #9aa7c4;
+                --line: #222c47;
+                --accent: #818cf8;
+                --accent2: #22d3ee;
+                --accent-ink: #0b1020;
+                --glow: rgba(129, 140, 248, .22);
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0b1020;
+            --surface: #131a2e;
+            --text: #eef2ff;
+            --muted: #9aa7c4;
+            --line: #222c47;
+            --accent: #818cf8;
+            --accent2: #22d3ee;
+            --accent-ink: #0b1020;
+            --glow: rgba(129, 140, 248, .22);
+            color-scheme: dark;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--body);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased
+        }
+
+        /* Navbar: centered pill, menu items only */
+        .nav {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 16px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            display: flex;
+            gap: 4px;
+            padding: 6px;
+            background: color-mix(in srgb, var(--surface) 82%, transparent);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, .08);
+            max-width: calc(100% - 24px)
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .92rem;
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 999px;
+            transition: .2s;
+            white-space: nowrap
+        }
+
+        .nav a:hover {
+            color: var(--text);
+            background: var(--glow)
+        }
+
+        .nav a.active {
+            color: var(--accent-ink);
+            background: var(--accent)
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            max-width: 1280px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 36px;
+            align-items: center;
+            margin: 0 auto;
+            padding: 72px 28px 24px;
+            position: relative
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 8% -10% auto auto;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow), transparent 68%);
+            z-index: -1;
+            pointer-events: none
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, .2)
+        }
+
+        .hello {
+            font-size: 1.05rem;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        h1 {
+            font-family: var(--head);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -.03em;
+            font-weight: 800;
+            margin: 4px 0 8px
+        }
+
+        .tagline {
+            font-family: var(--head);
+            font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .about {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 560px;
+            margin-bottom: 6px
+        }
+
+        .about strong {
+            color: var(--text);
+            font-weight: 600
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0 16px
+        }
+
+        .btn {
+            font: 600 .95rem var(--body);
+            text-decoration: none;
+            padding: 14px 26px;
+            border-radius: 12px;
+            transition: .2s;
+            display: inline-block
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: var(--accent-ink);
+            box-shadow: 0 10px 24px var(--glow)
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-2px)
+        }
+
+        .btn.ghost {
+            color: var(--text);
+            border: 1px solid var(--line);
+            background: var(--surface)
+        }
+
+        .btn.ghost:hover {
+            border-color: var(--accent)
+        }
+
+        .stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .stack span {
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            padding: 6px 12px;
+            border-radius: 8px
+        }
+
+        /* Photo */
+        .photo-wrap {
+            position: relative;
+            justify-self: end;
+            width: min(100%, 420px);
+            height: min(72vh, 620px)
+        }
+
+        .photo-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 18px -18px -18px 18px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            opacity: .9
+        }
+
+        .photo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 28px;
+            display: block;
+            background: var(--surface);
+            border: 1px solid var(--line)
+        }
+
+        .chip {
+            position: absolute;
+            left: -18px;
+            bottom: 36px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, .14);
+            font-size: .85rem;
+            line-height: 1.3
+        }
+
+        .chip b {
+            display: block;
+            font-family: var(--head);
+            font-size: 1.3rem
+        }
+
+        .chip span {
+            color: var(--muted)
+        }
+
+        /* Work experience */
+        .work-view,
+        .project-detail,
+        .contact-view {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            background: var(--bg);
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(18px);
+            transition: .35s ease
+        }
+
+        .work-view.open,
+        .project-detail.open,
+        .contact-view.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0)
+        }
+
+        .work-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            padding: 6px 32px;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .work-topbar h2 {
+            font-family: var(--head);
+            font-size: 1.05rem
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--surface);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: .25s;
+            font-size: 1.25rem
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .work-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 28px 28px
+        }
+
+        .contact-content {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 30px 28px 42px
+        }
+
+        .contact-layout {
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr .9fr;
+            align-items: center;
+            gap: clamp(32px, 7vw, 88px)
+        }
+
+        .contact-copy {
+            max-width: 560px
+        }
+
+        .contact-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 14px
+        }
+
+        .contact-heading {
+            margin-bottom: 26px
+        }
+
+        .contact-heading h1 {
+            font-family: var(--head);
+            font-size: clamp(2.5rem, 5vw, 4.2rem);
+            line-height: 1.08;
+            letter-spacing: -.03em;
+            margin-bottom: 12px
+        }
+
+        .contact-heading p {
+            color: var(--muted)
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 13px
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 13px 15px;
+            text-decoration: none;
+            color: var(--text);
+            transition: border-color .2s, transform .2s
+        }
+
+        a.contact-detail:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px)
+        }
+
+        .contact-detail-icon {
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            color: var(--accent);
+            background: var(--glow)
+        }
+
+        .contact-detail-icon svg {
+            width: 20px;
+            height: 20px
+        }
+
+        .contact-detail-copy {
+            display: grid;
+            min-width: 0
+        }
+
+        .contact-detail-copy strong {
+            font-size: .9rem
+        }
+
+        .contact-detail-copy span {
+            color: var(--muted);
+            font-size: .85rem;
+            overflow-wrap: anywhere
+        }
+
+        .remote-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 16px;
+            padding: 9px 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        .remote-badge .dot {
+            width: 8px;
+            height: 8px;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, .14)
+        }
+
+        .contact-socials {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px
+        }
+
+        .contact-socials a {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            transition: color .2s, background .2s, border-color .2s, transform .2s
+        }
+
+        .contact-socials a:hover {
+            color: var(--accent-ink);
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px)
+        }
+
+        .contact-socials svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor
+        }
+
+        .contact-socials svg.instagram {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8
+        }
+
+        .contact-portrait-wrap {
+            position: relative;
+            justify-self: end;
+            width: min(100%, 540px, calc((100svh - 150px) * 1.5));
+            aspect-ratio: 3 / 2
+        }
+
+        .contact-portrait-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 18px -18px -18px 18px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            opacity: .9
+        }
+
+        .contact-portrait {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            background: var(--surface)
+        }
+
+        .work-heading {
+            margin-bottom: 14px
+        }
+
+        .work-heading p {
+            color: var(--muted);
+            max-width: 620px;
+            margin-top: 2px
+        }
+
+        .work-heading h2 {
+            font-family: var(--head);
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.1
+        }
+
+        .work-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 16px
+        }
+
+        .work-tab {
+            font: 600 .86rem var(--body);
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 9px 16px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .work-tab:hover {
+            border-color: var(--accent);
+            color: var(--text)
+        }
+
+        .work-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-ink)
+        }
+
+        .work-empty {
+            display: none;
+            grid-column: 1/-1;
+            padding: 48px 24px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px
+        }
+
+        .work-empty.show {
+            display: block
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, .06)
+        }
+
+        .project-image {
+            position: relative;
+            height: 190px;
+            background: var(--bg);
+            overflow: hidden;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: var(--surface)
+        }
+
+        .project-image img.project-image-crop {
+            object-position: center
+        }
+
+        .project-thumbnail {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent2) 14%, transparent)),
+                var(--surface)
+        }
+
+        .mock-window {
+            position: absolute;
+            width: 78%;
+            height: 68%;
+            left: 11%;
+            top: 16%;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, .16);
+            overflow: hidden
+        }
+
+        .mock-sidebar {
+            position: absolute;
+            width: 22%;
+            inset: 0 auto 0 0;
+            background: linear-gradient(180deg, var(--accent), var(--accent2))
+        }
+
+        .mock-sidebar i {
+            display: block;
+            width: 48%;
+            height: 5px;
+            margin: 17px 18%;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .7)
+        }
+
+        .mock-body {
+            position: absolute;
+            left: 22%;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            padding: 18px
+        }
+
+        .mock-body strong {
+            display: block;
+            width: 45%;
+            height: 9px;
+            border-radius: 10px;
+            background: var(--text);
+            opacity: .75;
+            margin-bottom: 14px
+        }
+
+        .mock-body span {
+            display: inline-block;
+            width: 28%;
+            height: 70px;
+            margin-right: 3%;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--glow), color-mix(in srgb, var(--accent2) 12%, var(--surface)));
+            border: 1px solid var(--line)
+        }
+
+        .open-project {
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: #111827;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, .16);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            transition: transform .35s ease
+        }
+
+        .open-project svg {
+            width: 20px;
+            height: 20px;
+            transition: transform .35s ease
+        }
+
+        .open-project:hover svg {
+            transform: rotate(45deg)
+        }
+
+        .project-card-body {
+            padding: 14px 16px 16px
+        }
+
+        .project-card-body h3 {
+            font-family: var(--head);
+            font-size: 1.05rem;
+            margin-bottom: 2px
+        }
+
+        .project-role {
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin-bottom: 6px
+        }
+
+        .project-company {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px
+        }
+
+        .project-card-body p {
+            color: var(--muted);
+            font-size: .92rem;
+            line-height: 1.55
+        }
+
+        .project-detail {
+            z-index: 50
+        }
+
+        .detail-content {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 28px 64px
+        }
+
+        .detail-hero {
+            height: min(58vh, 560px);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--surface);
+            margin-bottom: 28px
+        }
+
+        .detail-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block
+        }
+
+        .detail-hero .mock-window {
+            width: 70%;
+            height: 72%;
+            left: 15%;
+            top: 14%
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.4fr .6fr;
+            gap: 28px
+        }
+
+        .detail-main h2 {
+            font-family: var(--head);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            line-height: 1.1;
+            margin-bottom: 12px
+        }
+
+        .detail-description {
+            color: var(--muted);
+            font-size: 1rem
+        }
+
+        .detail-description h3 {
+            color: var(--text);
+            font-family: var(--head);
+            font-size: 1.05rem;
+            margin: 20px 0 8px
+        }
+
+        .detail-description p+p,
+        .detail-description ul+p {
+            margin-top: 14px
+        }
+
+        .detail-description ul {
+            display: grid;
+            gap: 7px;
+            padding-left: 22px
+        }
+
+        .detail-description .disclaimer {
+            font-size: .88rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 12px
+        }
+
+        .detail-side {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+            height: max-content
+        }
+
+        .detail-side h3 {
+            font-family: var(--head);
+            font-size: .95rem;
+            margin-bottom: 12px
+        }
+
+        .detail-side span {
+            display: inline-block;
+            margin: 4px 4px 0 0;
+            padding: 6px 10px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: .78rem
+        }
+
+        .related-projects[hidden] {
+            display: none
+        }
+
+        .related-projects {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line)
+        }
+
+        .related-projects h3 {
+            font-family: var(--head);
+            font-size: .95rem;
+            margin-bottom: 10px
+        }
+
+        .related-project-list {
+            display: grid;
+            gap: 8px
+        }
+
+        .related-project-link {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            width: 100%;
+            padding: 10px 12px;
+            text-align: left;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            cursor: pointer;
+            transition: border-color .2s, color .2s
+        }
+
+        .related-project-link:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .related-project-link span {
+            color: var(--muted);
+            font-size: .76rem
+        }
+
+        @media (max-width:1200px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+        }
+
+        @media (max-width:860px) {
+            .hero {
+                min-height: 100svh;
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 96px 20px 28px;
+                text-align: left
+            }
+
+            .photo-wrap {
+                justify-self: center;
+                width: min(86%, 340px);
+                height: min(52vh, 420px)
+            }
+
+            .nav a {
+                padding: 8px 12px;
+                font-size: .84rem
+            }
+
+            .work-topbar {
+                padding: 10px 16px
+            }
+
+            .work-content,
+            .detail-content,
+            .contact-content {
+                padding: 16px 16px 32px
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .project-image {
+                height: 180px
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr
+            }
+
+            .detail-hero {
+                height: 300px
+            }
+        }
+
+        @media (max-width:560px) {
+            .projects-grid {
+                grid-template-columns: 1fr
+            }
+
+            .project-image {
+                height: 220px
+            }
+
+            .contact-layout {
+                gap: 28px
+            }
+
+            .contact-portrait-wrap {
+                width: 100%
+            }
+        }
+
+        @media (max-width:720px) {
+            .contact-view {
+                overflow: hidden
+            }
+
+            .contact-content {
+                height: calc(100svh - 56px);
+                padding: 10px 16px
+            }
+
+            .contact-layout {
+                height: 100%;
+                min-height: 0;
+                grid-template-columns: 1fr;
+                gap: clamp(8px, 1.4vh, 14px);
+                align-content: center
+            }
+
+            .contact-heading {
+                margin-bottom: 12px
+            }
+
+            .contact-heading h1 {
+                font-size: clamp(1.8rem, 7vw, 2.5rem);
+                margin-bottom: 6px
+            }
+
+            .contact-heading p {
+                font-size: .88rem;
+                line-height: 1.4
+            }
+
+            .contact-eyebrow {
+                margin-bottom: 6px
+            }
+
+            .contact-details {
+                gap: 8px
+            }
+
+            .contact-detail {
+                padding: 8px 10px;
+                gap: 10px
+            }
+
+            .contact-detail-icon {
+                flex-basis: 36px;
+                width: 36px;
+                height: 36px
+            }
+
+            .contact-portrait-wrap {
+                justify-self: center;
+                width: min(100%, 280px)
+            }
+
+            .contact-socials {
+                margin-top: 12px
+            }
+
+            .remote-badge {
+                margin-top: 8px
+            }
+
+            .contact-photo-note {
+                display: none
+            }
+        }
+
+        @media (max-height:640px) {
+            .contact-content {
+                padding-top: 8px;
+                padding-bottom: 8px
+            }
+
+            .contact-heading {
+                margin-bottom: 8px
+            }
+
+            .contact-heading h1 {
+                font-size: clamp(1.65rem, 4vw, 2.5rem)
+            }
+
+            .contact-layout {
+                gap: 10px
+            }
+
+            .contact-portrait-wrap {
+                width: min(100%, 420px, calc((100svh - 120px) * 1.5))
+            }
+
+            .contact-eyebrow {
+                margin-bottom: 4px
+            }
+
+            .contact-details {
+                gap: 6px
+            }
+
+            .contact-detail {
+                padding: 6px 10px
+            }
+
+            .remote-badge {
+                margin-top: 6px;
+                padding: 6px 10px
+            }
+
+            .contact-socials {
+                gap: 8px;
+                margin-top: 8px
+            }
+
+            .contact-socials a {
+                width: 36px;
+                height: 36px
+            }
+        }
+
+        @media (max-width:720px) and (max-height:640px) {
+            .contact-portrait-wrap {
+                width: min(100%, 160px)
+            }
+
+            .contact-heading h1 {
+                font-size: clamp(1.4rem, 6vw, 2rem);
+                margin-bottom: 4px
+            }
+
+            .contact-heading p {
+                font-size: .8rem;
+                line-height: 1.3
+            }
+
+            .contact-details {
+                gap: 5px
+            }
+
+            .contact-detail {
+                padding: 5px 8px;
+                gap: 8px
+            }
+
+            .contact-detail-icon {
+                flex-basis: 32px;
+                width: 32px;
+                height: 32px
+            }
+
+            .contact-detail-copy strong {
+                font-size: .8rem
+            }
+
+            .contact-detail-copy span {
+                font-size: .76rem
+            }
+
+            .remote-badge {
+                padding: 5px 8px
+            }
+
+            .contact-socials a {
+                width: 32px;
+                height: 32px
+            }
+        }
+
+        @media (max-width:720px) and (min-height:641px) and (max-height:700px) {
+            .contact-portrait-wrap {
+                width: min(100%, 190px)
+            }
+
+            .contact-detail {
+                padding-top: 6px;
+                padding-bottom: 6px
+            }
+
+            .remote-badge {
+                padding-top: 6px;
+                padding-bottom: 6px
+            }
+
+            .contact-socials a {
+                width: 38px;
+                height: 38px
+            }
+        }
+
+        @media (min-width:721px) {
+            .contact-view {
+                overflow: hidden
+            }
+
+            .contact-content {
+                height: calc(100svh - 56px);
+                padding: clamp(10px, 2vh, 22px) 28px
+            }
+
+            .contact-layout {
+                height: 100%;
+                gap: clamp(18px, 4vw, 60px)
+            }
+
+            .contact-heading {
+                margin-bottom: clamp(10px, 2vh, 22px)
+            }
+
+            .contact-heading h1 {
+                font-size: clamp(2rem, 4.2vw, 3.8rem)
+            }
+
+            .contact-details {
+                gap: clamp(7px, 1.2vh, 12px)
+            }
+
+            .contact-detail {
+                padding: clamp(8px, 1.3vh, 12px) 12px
+            }
+
+            .remote-badge {
+                margin-top: clamp(8px, 1.3vh, 14px)
+            }
+
+            .contact-socials {
+                margin-top: clamp(12px, 2vh, 22px)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" aria-label="Main">
+        <a href="#home" class="active" data-home>Home</a>
+        <a href="#projects" data-open-work>View my work</a>
+        <a href="#contact" data-contact>Let’s talk</a>
+    </nav>
+
+    <header class="hero" id="home">
+        <div>
+            <div class="badge"><span class="dot"></span> Available for new projects</div>
+            <p class="hello">Hi, I’m</p>
+            <h1>Muhammad Adrees</h1>
+            <p class="tagline">Full-Stack AI Developer | Helping Startups & Small Businesses Build Websites, SaaS
+                Products, ERP Systems | Custom Web & Mobile Apps</p>
+            <p class="about" id="about">I’m a Full-Stack Developer with 4 years of experience in the software industry.
+                I build custom software and ERP solutions that help businesses manage their operations more effectively.
+            </p>
+            <!-- <p class="about">I’m also a BSCS student at Allama Iqbal Open University, currently in my third semester.</p> -->
+            <p class="about">For me, software development is not just about writing code. It’s about understanding
+                business problems and building solutions that help businesses increase profits, reduce costs, save time,
+                and handle repetitive tasks more efficiently. My goal is to create software that makes daily business
+                operations easier and helps businesses grow.</p>
+            <div class="cta">
+                <a class="btn primary" href="#projects" data-open-work>View my work</a>
+                <a class="btn ghost" href="#contact" data-contact>Let’s talk</a>
+                <a class="btn ghost" target="_blank" href="https://www.linkedin.com/in/muhammadadrees12">Connect With me
+                    at Linkedin</a>
+            </div>
+
+        </div>
+
+        <div class="photo-wrap">
+            <img class="photo" alt="Portrait of Adrees" src="images/adrees.jfif">
+            <div class="chip"><b>4 years</b><span>building web products</span></div>
+        </div>
+    </header>
+
+    <section class="work-view" id="projects" aria-label="Selected work" aria-hidden="true">
+        <div class="work-topbar">
+            <h2>Muhammad Adrees</h2>
+        </div>
+        <div class="work-content">
+            <div class="work-heading">
+                <h2>Selected work</h2>
+                <p>Custom software and ERP solutions designed around real business workflows.</p>
+            </div>
+            <div class="work-tabs" role="tablist" aria-label="Project categories">
+                <button class="work-tab active" type="button" role="tab" aria-selected="true"
+                    data-category="websites">Portfolio &amp; Business Websites</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="erp">ERP
+                    Solutions</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="saas">SaaS
+                    Products</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="ai">AI
+                    Projects</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="mobileapp">Mobile
+                    App</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="desktop">Desktop
+                    Apps</button>
+
+            </div>
+            <div class="projects-grid" aria-live="polite"></div>
+            <div class="work-empty" role="status">No projects in this category yet.</div>
+        </div>
+    </section>
+
+    <template id="project-card-template">
+        <article class="project-card">
+            <div class="project-image">
+                <img class="project-card-image" src="" alt="">
+                <button class="open-project" type="button" aria-label="">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="project-card-body">
+                <h3></h3>
+                <div class="project-role"></div>
+                <div class="project-company"></div>
+                <p></p>
+            </div>
+        </article>
+    </template>
+
+    <section class="project-detail" id="project-detail" aria-label="Project details" aria-hidden="true">
+        <div class="work-topbar">
+            <h2 id="detail-title">Project details</h2>
+            <button class="icon-btn" type="button" data-close-detail aria-label="Back to project list">×</button>
+        </div>
+        <div class="detail-content">
+            <div class="detail-hero">
+                <img id="detail-image" src="images/herd-erp.png" alt="">
+            </div>
+            <div class="detail-grid">
+                <div class="detail-main">
+                    <h2 id="detail-name"></h2>
+                    <div class="detail-description" id="detail-description"></div>
+                </div>
+                <aside class="detail-side">
+                    <h3>My role</h3>
+                    <p id="detail-role"></p>
+                    <h3 style="margin-top:18px">Technologies</h3>
+                    <div id="detail-tech"></div>
+                    <section class="related-projects" id="related-projects" hidden>
+                        <h3>Related projects</h3>
+                        <div class="related-project-list" id="related-project-list"></div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-view" id="contact" aria-label="Contact Muhammad Adrees" aria-hidden="true">
+        <div class="work-topbar">
+            <h2>Muhammad Adrees</h2>
+        </div>
+        <div class="contact-content">
+            <div class="contact-layout">
+                <div class="contact-copy">
+                    <div class="contact-eyebrow"><span class="dot"></span> Let’s talk</div>
+                    <div class="contact-heading">
+                        <h1>Let’s make your next idea real.</h1>
+                        <p>Have a project in mind or a business challenge to solve? Get in touch and let’s explore how I
+                            can help.</p>
+                    </div>
+                    <div class="contact-details">
+                        <a class="contact-detail" href="tel:+923001234567">
+                            <span class="contact-detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.79 19.79 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            19.79 19.79 0 0 1-3.07-8.67
+            A2 2 0 0 1 4.11 2h3
+            a2 2 0 0 1 2 1.72
+            c.12.96.36 1.9.7 2.8
+            a2 2 0 0 1-.45 2.11L8.09 9.91
+            a16 16 0 0 0 6 6l1.27-1.27
+            a2 2 0 0 1 2.11-.45
+            c.9.34 1.84.58 2.8.7
+            A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </span>
+                            <span class="contact-detail-copy">
+                                <strong>Phone</strong>
+                                <span>+92 3035598576</span>
+                            </span>
+                        </a>
+                        <a class="contact-detail" href="mailto:adreesservicesproviders@gmail.com">
+                            <span class="contact-detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                                    <path d="m3 7 9 6 9-6" />
+                                </svg>
+                            </span>
+                            <span
+                                class="contact-detail-copy"><strong>Email</strong><span>adreesservicesproviders@gmail.com</span></span>
+                        </a>
+                        <div class="contact-detail">
+                            <span class="contact-detail-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                                    <circle cx="12" cy="10" r="2.5" />
+                                </svg>
+                            </span>
+                            <span class="contact-detail-copy"><strong>Location</strong><span>Pakistan</span></span>
+                        </div>
+                    </div>
+                    <div class="remote-badge"><span class="dot"></span> Available for remote projects</div>
+                    <div class="contact-socials" aria-label="Social profiles">
+                        <a href="https://www.linkedin.com/in/muhammadadrees12" target="_blank" rel="noopener noreferrer"
+                            aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.42v6.32ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/adrees3939/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">
+                            <svg class="instagram" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="18" cy="6" r=".8" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/muhammad.adrees.147597/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M13.5 22v-8h2.7l.4-3h-3.1V9c0-.9.3-1.5 1.6-1.5h1.7V4.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6V11H7v3h2.6v8h3.9z" />
+                            </svg>
+                        </a>
+                        <a href="https://x.com/AdreesP38211" target="_blank" rel="noopener noreferrer"
+                            aria-label="X (Twitter)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.25 6.94 6.06-6.94Zm-1.29 19.49h2.04L6.74 3.23H4.55z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-portrait-wrap">
+                    <img class="contact-portrait" src="images/lets_talk.png"
+                        alt="Contact illustration with a phone, message bubbles, and an envelope">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const workView = document.querySelector('.work-view');
+        const projectDetail = document.querySelector('.project-detail');
+        const contactView = document.querySelector('.contact-view');
+        const projectButtons = document.querySelectorAll('[data-open-work]');
+
+        const projects = [
+            {
+                id: '1',
+                category: 'erp',
+                name: 'Herd ERP',
+                company: 'ESS Earth Scan Systems',
+                role: 'Individual Full-Stack Developer',
+                summary: 'A livestock management ERP that helps dairy farms monitor animals, maintain health records, and manage daily farm operations.',
+                description: 'Herd ERP is a livestock management system created for dairy farms and their daily operations. I designed and developed the complete platform independently, including the front end, back end, research, workflows, and business logic. The system helps farms monitor their animals, maintain detailed health records, track livestock operations, and keep organized logs for repeatable daily tasks. It brings the essential records and activities of a dairy farm into one connected ERP platform.',
+                tech: ['Full-Stack Development', 'Research', 'Business Analysis', 'ERP Workflows'],
+                image: 'images/herd-erp.png'
+            },
+            {
+                id: '2',
+                category: 'saas',
+                name: 'Crop Monitoring',
+                company: 'ESS Earth Scan Systems',
+                role: 'Back-End Developer',
+                summary: 'A land and crop monitoring platform that helps farmers and land owners track field health from sowing through harvesting.',
+                description: 'Crop Monitoring is a land and crop management platform developed for farmers and land owners. At ESS Earth Scan Systems, I worked as a back-end developer on the product and supported the systems that allow users to mark their land, monitor field health, and follow crop activity throughout the complete cycle from sowing to harvesting. The platform helps users understand land conditions, manage field operations, and make better decisions using connected crop and land information.',
+                tech: ['Back-End Development', 'Field Operations', 'Land Monitoring', 'Crop Analytics'],
+                image: 'images/crop-monitoring.png'
+            },
+            {
+                id: 'herd-erp-ai-analyst',
+                category: 'ai',
+                name: 'Herd ERP AI Analyst',
+                company: 'ESS Earth Scan Systems',
+                role: 'Full-Stack AI Developer',
+                summary: 'An AI assistant for livestock ERP users that answers text or voice questions using farm data across operations and finance.',
+                description: 'I developed an AI Analyst for a livestock ERP system that helps owners and administrators access farm insights through text or voice questions. Instead of navigating multiple modules and checking records manually, users can ask questions such as, “How much milk did animal CO-1 produce today?” or “How much feed was consumed?” The AI Analyst retrieves relevant ERP data and provides quick answers across animal management, milk production, inventory, warehouses, procurement, and finance, making farm monitoring and everyday decision-making faster and easier.',
+                tech: ['Next.js', 'Node.js', 'Redis', 'Tailwind CSS'],
+                image: 'images/herd-erp-ai-analyst.png'
+            },
+            {
+                id: 'plant-disease-identification',
+                category: 'mobileapp',
+                name: 'AI-Powered Plant Disease Identification System',
+                company: 'Plant Care Application',
+                role: 'AI-Powered Mobile App',
+                summary: 'A smartphone app that assesses plant leaf photos, identifies possible diseases, and suggests practical care steps.',
+                description: 'Plant diseases are a major challenge for farmers, agricultural businesses, gardeners, and plant owners. The Plant Disease Identification System makes plant health assessments more accessible: users photograph affected leaves, enter the plant name, and receive an AI-powered assessment of possible diseases and recommended care.',
+                benefits: [
+                    'Identify possible plant diseases directly from a smartphone.',
+                    'Recognize potential plant health problems before they become more serious.',
+                    'Receive easy-to-understand plant care recommendations.',
+                    'Spend less time searching for possible diseases.',
+                    'Make better-informed crop protection decisions.',
+                    'Maintain a history of previous plant health assessments.',
+                    'Support efforts to reduce crop damage and potential financial losses.'
+                ],
+                mission: 'Whether for a large farm, plant nursery, vegetable garden, or home plants, the app helps people understand plant health and take appropriate action. Its mission is to make AI accessible to farmers and plant owners, supporting healthier crops, smarter farming decisions, and sustainable agriculture.',
+                disclaimer: 'The application provides preliminary assessments and care suggestions, not confirmed professional diagnoses.',
+                tech: ['AI-Powered Assessment', 'Plant Care Recommendations', 'Assessment History'],
+                image: 'images/plant-disease-app.png'
+            },
+            {
+                id: 'employee-payroll-management',
+                category: 'desktop',
+                name: 'Employee Payroll Management System',
+                company: 'Independent Project',
+                role: 'Frontend Developer & Designer',
+                summary: 'A JavaFX desktop application for employee records and payroll, with separate admin and employee dashboards.',
+                description: 'Employee Payroll Management System is a Java-based desktop application built with a JavaFX interface. It manages employee records and payroll processing through separate Admin and Employee dashboards. Administrators can add and update employee records and manage payroll, while employees can view their details and salary information. Java handles the application logic, and JavaFX provides the interface for role-based access and payroll management.',
+                tech: ['Java', 'JavaFX', 'Desktop Application'],
+                image: 'images/employee-payroll.png'
+            },
+            {
+                id: 'multi-tenant-otp-saas',
+                category: 'saas',
+                name: 'Multi-Tenant OTP Verification SaaS',
+                company: 'Dees Coding Studio',
+                role: 'Frontend Developer',
+                summary: 'A ready-to-integrate OTP verification service with onboarding, usage analytics, developer tools, and billing.',
+                description: 'I built a multi-tenant SaaS OTP platform that helps developers add secure login verification to their applications through a ready-made service. It includes a simple onboarding experience, a dashboard for tracking usage, success rates, and quotas, a testing sandbox with API key management, and billing and usage tracking through Stripe.',
+                benefitsHeading: 'Key Features',
+                benefits: [
+                    'Clean onboarding and login experience.',
+                    'Dashboard for usage, success rates, and quotas.',
+                    'Developer testing sandbox and API key management.',
+                    'Pricing and billing usage tracking through Stripe.'
+                ],
+                tech: ['React', 'Django', 'Tailwind CSS', 'PostgreSQL'],
+                image: 'images/saas-otp.png'
+            },
+            {
+                id: '3',
+                category: 'websites',
+                name: 'ESS Official Website',
+                company: 'ESS Earth Scan Systems',
+                role: 'WordPress Developer',
+                summary: 'An official company website developed in WordPress to showcase ESS Earth Scan Systems, its services, company information, and work in agricultural and land monitoring.',
+                description: 'I developed the official website for ESS Earth Scan Systems using WordPress. The website presents the company, its services, and its work in agricultural technology and land monitoring. It provides visitors with information about the company, its solutions, and its areas of expertise through a professional and user-friendly interface. The focus was on creating a clean website that represents the company professionally and makes its information easily accessible to potential customers.',
+                tech: [
+                    'WordPress',
+                    'WordPress Development',
+                    'Website Design',
+                    'Responsive Web Design',
+                    'Theme Customization',
+                    'Plugin Integration',
+                    'Website Development'
+                ],
+                image: 'images/ess-website.png'
+            },
+            {
+                id: 'sultan-graphics',
+                category: 'websites',
+                name: 'Sultan Graphics Design & Interior',
+                company: 'Sultan Graphics',
+                role: 'Frontend Developer',
+                summary: 'A creative studio website presenting brand identity and interior design services, with a portfolio and consultation calls to action.',
+                description: 'A business website for Sultan Graphics Design & Interior. The design presents the studio’s branding and interior services, highlights its creative work, and guides visitors toward portfolio browsing and consultation inquiries.',
+                tech: [
+                    'React',
+                    'Tailwind CSS',
+                    'Frontend Developer',
+                    'Website Design',
+                    'Responsive Web Design',
+                    'Website Development'
+
+                ],
+                image: 'images/sultan-graphics.png'
+            },
+            {
+                id: 'estateflow-ai',
+                category: 'saas',
+                name: 'EstateFlow AI',
+                company: 'EstateFlow AI',
+                role: 'Frontend Developer',
+                summary: 'A real estate CRM product interface for agency teams to manage leads, properties, appointments, and reporting.',
+                description: 'A product website for EstateFlow AI, a real estate CRM. The interface showcases an agency dashboard with lead and property metrics, appointments, pipeline tools, reports, and account management.',
+                tech: [
+                    'React',
+                    'Tailwind CSS',
+                    'Frontend Developer',
+                    'Website Design',
+                    'Responsive Web Design',
+                    'Website Development'
+
+                ], image: 'images/estateflow-ai.png'
+            },
+            {
+                id: 'northbridge-recruitment',
+                category: 'websites',
+                name: 'Northbridge Recruitment',
+                company: 'Northbridge Recruitment',
+                role: 'Frontend Developer',
+                summary: 'A recruitment website introducing the company and its consultative approach to connecting UK employers with talent.',
+                description: 'A business website for Northbridge Recruitment. The page introduces the recruitment company, explains its quality-led approach to talent acquisition, and provides navigation for employers, candidates, and job seekers.',
+                tech: [
+                    'React',
+                    'Tailwind CSS',
+                    'Frontend Developer',
+                    'Website Design',
+                    'Responsive Web Design',
+                    'Website Development'
+
+                ], image: 'images/northbridge-recruitment.png'
+            }
+        ];
+
+        function setNavActive(label) {
+            document.querySelectorAll('.nav a').forEach(function (link) {
+                link.classList.toggle('active', link.textContent.trim() === label);
+            });
+        }
+
+        function openWork() {
+            contactView.classList.remove('open');
+            contactView.setAttribute('aria-hidden', 'true');
+            workView.classList.add('open');
+            workView.setAttribute('aria-hidden', 'false');
+            projectDetail.classList.remove('open');
+            projectDetail.setAttribute('aria-hidden', 'true');
+            setNavActive('View my work');
+            workView.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWork() {
+            workView.classList.remove('open');
+            workView.setAttribute('aria-hidden', 'true');
+            projectDetail.classList.remove('open');
+            projectDetail.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            setNavActive('Home');
+        }
+
+        function openContact() {
+            workView.classList.remove('open');
+            workView.setAttribute('aria-hidden', 'true');
+            projectDetail.classList.remove('open');
+            projectDetail.setAttribute('aria-hidden', 'true');
+            contactView.classList.add('open');
+            contactView.setAttribute('aria-hidden', 'false');
+            contactView.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+            setNavActive('Let’s talk');
+        }
+
+        function closeContact() {
+            contactView.classList.remove('open');
+            contactView.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            setNavActive('Home');
+        }
+
+        function openProject(project) {
+            document.getElementById('detail-title').textContent = project.name;
+            document.getElementById('detail-name').textContent = project.name;
+            document.getElementById('detail-role').textContent = project.role;
+            const detailDescription = document.getElementById('detail-description');
+            detailDescription.replaceChildren();
+            const overview = document.createElement('p');
+            overview.textContent = project.description;
+            detailDescription.appendChild(overview);
+            if (project.benefits) {
+                const benefitsHeading = document.createElement('h3');
+                benefitsHeading.textContent = project.benefitsHeading || 'How users benefit';
+                detailDescription.appendChild(benefitsHeading);
+                const benefitsList = document.createElement('ul');
+                project.benefits.forEach(function (benefit) {
+                    const item = document.createElement('li');
+                    item.textContent = benefit;
+                    benefitsList.appendChild(item);
+                });
+                detailDescription.appendChild(benefitsList);
+                if (project.mission) {
+                    const mission = document.createElement('p');
+                    mission.textContent = project.mission;
+                    detailDescription.appendChild(mission);
+                }
+                if (project.disclaimer) {
+                    const disclaimer = document.createElement('p');
+                    disclaimer.className = 'disclaimer';
+                    disclaimer.textContent = project.disclaimer;
+                    detailDescription.appendChild(disclaimer);
+                }
+            }
+            const detailImage = document.getElementById('detail-image');
+            detailImage.src = project.image;
+            detailImage.alt = project.name + ' project preview';
+            const detailTech = document.getElementById('detail-tech');
+            detailTech.replaceChildren();
+            project.tech.forEach(function (tech) {
+                const tag = document.createElement('span');
+                tag.textContent = tech;
+                detailTech.appendChild(tag);
+            });
+            const relatedSection = document.getElementById('related-projects');
+            const relatedList = document.getElementById('related-project-list');
+            const relatedProjects = projects.filter(function (candidate) {
+                return candidate.category === project.category && candidate.id !== project.id;
+            });
+            relatedList.replaceChildren();
+            relatedProjects.forEach(function (relatedProject) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'related-project-link';
+                const name = document.createElement('strong');
+                name.textContent = relatedProject.name;
+                const role = document.createElement('span');
+                role.textContent = relatedProject.role;
+                button.append(name, role);
+                button.addEventListener('click', function () {
+                    openProject(relatedProject);
+                });
+                relatedList.appendChild(button);
+            });
+            relatedSection.hidden = relatedProjects.length === 0;
+            projectDetail.classList.add('open');
+            projectDetail.setAttribute('aria-hidden', 'false');
+            projectDetail.scrollTop = 0;
+        }
+
+        projectButtons.forEach(function (button) {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                openWork();
+            });
+        });
+
+        function renderProjects(category) {
+            const grid = document.querySelector('.projects-grid');
+            const template = document.getElementById('project-card-template');
+            const matchingProjects = projects.filter(function (project) {
+                return project.category === category;
+            });
+            grid.replaceChildren();
+            matchingProjects.forEach(function (project) {
+                const card = template.content.firstElementChild.cloneNode(true);
+                const image = card.querySelector('.project-card-image');
+                const openButton = card.querySelector('.open-project');
+                image.src = project.image;
+                image.alt = project.name + ' project preview';
+                card.querySelector('h3').textContent = project.name;
+                card.querySelector('.project-role').textContent = project.role;
+                card.querySelector('.project-company').textContent = project.company;
+                card.querySelector('.project-card-body p').textContent = project.summary;
+                openButton.setAttribute('aria-label', 'Open ' + project.name + ' details');
+                openButton.addEventListener('click', function () {
+                    openProject(project);
+                });
+                grid.appendChild(card);
+            });
+            document.querySelector('.work-empty').classList.toggle('show', matchingProjects.length === 0);
+        }
+
+        document.querySelectorAll('.work-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                document.querySelectorAll('.work-tab').forEach(function (item) {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                renderProjects(tab.dataset.category);
+            });
+        });
+
+        renderProjects('websites');
+
+        document.querySelector('[data-close-detail]').addEventListener('click', function () {
+            projectDetail.classList.remove('open');
+            projectDetail.setAttribute('aria-hidden', 'true');
+        });
+
+        document.querySelector('[data-home]').addEventListener('click', function (event) {
+            event.preventDefault();
+            closeWork();
+            closeContact();
+            setNavActive('Home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('[data-contact]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                openContact();
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                if (projectDetail.classList.contains('open')) {
+                    projectDetail.classList.remove('open');
+                    projectDetail.setAttribute('aria-hidden', 'true');
+                } else if (contactView.classList.contains('open')) {
+                    closeContact();
+                } else if (workView.classList.contains('open')) {
+                    closeWork();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
