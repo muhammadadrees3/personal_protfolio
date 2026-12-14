@@ -1002,14 +1002,14 @@
 
             .contact-content {
                 height: calc(100svh - 56px);
-                padding: 10px 16px
+                padding: 6px 16px
             }
 
             .contact-layout {
                 height: 100%;
                 min-height: 0;
                 grid-template-columns: 1fr;
-                gap: clamp(8px, 1.4vh, 14px);
+                gap: clamp(4px, 1vh, 8px);
                 align-content: center
             }
 
@@ -1163,8 +1163,16 @@
         }
 
         @media (max-width:720px) and (min-height:641px) and (max-height:700px) {
+            .contact-layout {
+                gap: 4px
+            }
+
             .contact-portrait-wrap {
                 width: min(100%, 190px)
+            }
+
+            .contact-details {
+                gap: 5px
             }
 
             .contact-detail {
