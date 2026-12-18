@@ -4,9 +4,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Muhammad Adrees</title>
-    <meta name="claude:search"
-        content="Portfolio landing page hero section for a full-stack web developer. A centered top navigation pill, a left column with name, tagline, short introduction and buttons, and a right column with a portrait photo. Modern, clean look with an indigo and cyan accent, light and dark themes.">
+    <title>Muhammad Adrees | Full-Stack Developer for ERP, SaaS and Business Websites</title>
+    <meta name="description" content="Full-stack developer building ERP systems, SaaS products, AI features and business websites for startups and small businesses. See selected projects and get in touch.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Adrees | Full-Stack Developer">
+    <meta property="og:description" content="ERP systems, SaaS products, AI features and business websites for startups and small businesses.">
+    <meta property="og:image" content="images/adrees.jfif">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -777,6 +781,15 @@
             line-height: 1.55
         }
 
+        .project-live-link {
+            margin-top: 12px;
+            padding: 9px 14px
+        }
+
+        .project-live-link[hidden] {
+            display: none
+        }
+
         .project-detail {
             z-index: 50
         }
@@ -851,6 +864,50 @@
             font-size: .88rem;
             border-left: 3px solid var(--accent);
             padding-left: 12px
+        }
+
+        .project-screenshots {
+            margin-top: 32px
+        }
+
+        .project-screenshots[hidden] {
+            display: none
+        }
+
+        .project-screenshots h2 {
+            font-family: var(--head);
+            font-size: 1.5rem;
+            margin-bottom: 16px
+        }
+
+        .project-screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .project-screenshot {
+            margin: 0;
+            padding: 14px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px
+        }
+
+        .project-screenshot h3 {
+            font-family: var(--head);
+            font-size: .92rem;
+            margin-bottom: 12px
+        }
+
+        .project-screenshot img {
+            display: block;
+            width: 100%;
+            max-height: 520px;
+            object-fit: contain;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 10px
         }
 
         .detail-side {
@@ -972,6 +1029,10 @@
                 grid-template-columns: 1fr
             }
 
+            .project-screenshot-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
             .detail-hero {
                 height: 300px
             }
@@ -979,6 +1040,10 @@
 
         @media (max-width:560px) {
             .projects-grid {
+                grid-template-columns: 1fr
+            }
+
+            .project-screenshot-grid {
                 grid-template-columns: 1fr
             }
 
@@ -1230,6 +1295,208 @@
                 margin-top: clamp(12px, 2vh, 22px)
             }
         }
+
+        /* ---- Enhancements ---- */
+        .hero {
+            overflow-x: clip
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px
+        }
+
+        .services {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 48px 28px 24px
+        }
+
+        .services h2 {
+            font-family: var(--head);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            line-height: 1.15;
+            letter-spacing: -.02em;
+            margin-bottom: 8px
+        }
+
+        .services>p {
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 24px
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .service-list li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 20px;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .service-list h3 {
+            font-family: var(--head);
+            font-size: 1.1rem;
+            margin-bottom: 4px
+        }
+
+        .service-list p {
+            color: var(--muted);
+            max-width: 620px;
+            font-size: .95rem
+        }
+
+        .service-list a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap
+        }
+
+        .service-list a:hover {
+            text-decoration: underline
+        }
+
+        .site-footer {
+            max-width: 1280px;
+            margin: 24px auto 0;
+            padding: 22px 28px 40px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px 24px;
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        .site-footer a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px
+        }
+
+        .project-tags span {
+            font-size: .72rem;
+            font-weight: 500;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 3px 8px
+        }
+
+        .project-card.is-clickable {
+            cursor: pointer;
+            transition: border-color .2s
+        }
+
+        .project-card.is-clickable:hover {
+            border-color: var(--accent)
+        }
+
+        .detail-link {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 11px 18px
+        }
+
+        .detail-link[hidden] {
+            display: none
+        }
+
+        .detail-cta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 36px;
+            padding: 22px 24px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px
+        }
+
+        .detail-cta h3 {
+            font-family: var(--head);
+            font-size: 1.1rem;
+            margin-bottom: 2px
+        }
+
+        .detail-cta p {
+            color: var(--muted);
+            font-size: .92rem
+        }
+
+        .detail-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .detail-nav button {
+            font: 500 .9rem var(--body);
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 16px;
+            cursor: pointer;
+            text-align: left;
+            max-width: 100%;
+            transition: border-color .2s, color .2s
+        }
+
+        .detail-nav button:hover {
+            border-color: var(--accent);
+            color: var(--accent)
+        }
+
+        .detail-nav button[hidden] {
+            display: none
+        }
+
+        @media (max-width:600px) {
+            .services {
+                padding: 32px 20px 16px
+            }
+
+            .service-list li {
+                grid-template-columns: 1fr;
+                gap: 10px
+            }
+
+            .site-footer {
+                padding: 20px 20px 32px
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
     </style>
 </head>
 
@@ -1246,30 +1513,64 @@
             <div class="badge"><span class="dot"></span> Available for new projects</div>
             <p class="hello">Hi, I’m</p>
             <h1>Muhammad Adrees</h1>
-            <p class="tagline">Full-Stack AI Developer | Helping Startups & Small Businesses Build Websites, SaaS
-                Products, ERP Systems | Custom Web & Mobile Apps</p>
-            <p class="about" id="about">I’m a Full-Stack Developer with 3+ years of experience in the software industry.
-                I build custom software and ERP solutions that help businesses manage their operations more effectively.
-            </p>
-            <!-- <p class="about">I’m also a BSCS student at Allama Iqbal Open University, currently in my third semester.</p> -->
-            <p class="about">For me, software development is not just about writing code. It’s about understanding
-                business problems and building solutions that help businesses increase profits, reduce costs, save time,
-                and handle repetitive tasks more efficiently. My goal is to create software that makes daily business
-                operations easier and helps businesses grow.</p>
+            <p class="tagline">I build ERP systems, SaaS products and websites that help small businesses save time and cut costs.</p>
+            <p class="about" id="about">I’m a full-stack developer with 3+ years of experience building custom software and ERP
+                systems that help businesses manage their operations more effectively.</p>
+            <p class="about">I start with the business problem, then build software that saves time, reduces costs and
+                takes repetitive work off your team.</p>
             <div class="cta">
                 <a class="btn primary" href="#projects" data-open-work>View my work</a>
                 <a class="btn ghost" href="#contact" data-contact>Let’s talk</a>
-                <a class="btn ghost" target="_blank" href="https://www.linkedin.com/in/muhammadadrees12">Connect With me
-                    at Linkedin</a>
+                <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/muhammadadrees12">LinkedIn</a>
             </div>
 
         </div>
 
         <div class="photo-wrap">
-            <img class="photo" alt="Portrait of Adrees" src="images/adrees.jfif">
+            <img class="photo" alt="Portrait of Muhammad Adrees" src="images/adrees.jfif" fetchpriority="high" decoding="async">
             <div class="chip"><b>3+ years</b><span>building web products</span></div>
         </div>
     </header>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+        <h2 id="services-title">What I can build for you</h2>
+        <p>Pick the area closest to your problem to see related projects.</p>
+        <ul class="service-list">
+            <li>
+                <div>
+                    <h3>ERP and business systems</h3>
+                    <p>Custom software for records, inventory, finance and daily operations, built around how your business actually works.</p>
+                </div>
+                <a href="#projects" data-service="erp">See ERP projects</a>
+            </li>
+            <li>
+                <div>
+                    <h3>AI assistants and smart features</h3>
+                    <p>Add voice or text assistants and AI-powered assessments to the software your team already uses.</p>
+                </div>
+                <a href="#projects" data-service="ai">See AI projects</a>
+            </li>
+            <li>
+                <div>
+                    <h3>SaaS products and dashboards</h3>
+                    <p>Multi-user products with onboarding, usage tracking and billing, ready for real customers.</p>
+                </div>
+                <a href="#projects" data-service="saas">See SaaS projects</a>
+            </li>
+            <li>
+                <div>
+                    <h3>Business websites</h3>
+                    <p>Clear, fast, mobile-friendly websites that present your company and bring in enquiries.</p>
+                </div>
+                <a href="#projects" data-service="websites">See websites</a>
+            </li>
+        </ul>
+    </section>
+
+    <footer class="site-footer">
+        <span>© 2026 Muhammad Adrees. Full-stack developer, available for remote projects.</span>
+        <a href="#contact" data-contact>Start a conversation</a>
+    </footer>
 
     <section class="work-view" id="projects" aria-label="Selected work" aria-hidden="true">
         <div class="work-topbar">
@@ -1281,19 +1582,13 @@
                 <p>Custom software and ERP solutions designed around real business workflows.</p>
             </div>
             <div class="work-tabs" role="tablist" aria-label="Project categories">
-                <button class="work-tab active" type="button" role="tab" aria-selected="true"
-                    data-category="websites">Portfolio &amp; Business Websites</button>
-                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="erp">ERP
-                    Solutions</button>
-                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="saas">SaaS
-                    Products</button>
-                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="ai">AI
-                    Projects</button>
-                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="mobileapp">Mobile
-                    App</button>
-                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="desktop">Desktop
-                    Apps</button>
-
+                <button class="work-tab active" type="button" role="tab" aria-selected="true" data-category="all">All projects</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="erp">ERP systems</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="ai">AI projects</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="saas">SaaS products</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="mobileapp">Mobile apps</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="desktop">Desktop apps</button>
+                <button class="work-tab" type="button" role="tab" aria-selected="false" data-category="websites">Websites</button>
             </div>
             <div class="projects-grid" aria-live="polite"></div>
             <div class="work-empty" role="status">No projects in this category yet.</div>
@@ -1316,6 +1611,8 @@
                 <div class="project-role"></div>
                 <div class="project-company"></div>
                 <p></p>
+                <div class="project-tags"></div>
+                <a class="btn ghost project-live-link" target="_blank" rel="noopener noreferrer" hidden>Live View</a>
             </div>
         </article>
     </template>
@@ -1339,11 +1636,27 @@
                     <p id="detail-role"></p>
                     <h3 style="margin-top:18px">Technologies</h3>
                     <div id="detail-tech"></div>
+                    <a class="btn ghost detail-link" id="detail-link" target="_blank" rel="noopener noreferrer" hidden>Live View</a>
                     <section class="related-projects" id="related-projects" hidden>
                         <h3>Related projects</h3>
                         <div class="related-project-list" id="related-project-list"></div>
                     </section>
                 </aside>
+            </div>
+            <section class="project-screenshots" id="detail-screenshots" aria-labelledby="detail-screenshots-heading" hidden>
+                <h2 id="detail-screenshots-heading">App Screenshots</h2>
+                <div class="project-screenshot-grid" id="detail-screenshot-grid"></div>
+            </section>
+            <div class="detail-cta">
+                <div>
+                    <h3>Need something similar?</h3>
+                    <p>Tell me about your project and I’ll reply with next steps.</p>
+                </div>
+                <a class="btn primary" href="#contact" data-contact>Start a conversation</a>
+            </div>
+            <div class="detail-nav">
+                <button type="button" id="prev-project"></button>
+                <button type="button" id="next-project"></button>
             </div>
         </div>
     </section>
@@ -1362,7 +1675,7 @@
                             can help.</p>
                     </div>
                     <div class="contact-details">
-                        <a class="contact-detail" href="tel:+923001234567">
+                        <a class="contact-detail" href="tel:+923035598576">
                             <span class="contact-detail-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                                     stroke-linecap="round" stroke-linejoin="round">
@@ -1385,7 +1698,7 @@
                                 <span>+92 3035598576</span>
                             </span>
                         </a>
-                        <a class="contact-detail" href="mailto:adreesservicesproviders@gmail.com">
+                        <a class="contact-detail" href="mailto:adreesservicesproviders@gmail.com?subject=Project%20enquiry">
                             <span class="contact-detail-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                                     stroke-linecap="round" stroke-linejoin="round">
@@ -1438,6 +1751,12 @@
                                     d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.48l8.6-9.83L0 1.15h7.59l5.25 6.94 6.06-6.94Zm-1.29 19.49h2.04L6.74 3.23H4.55z" />
                             </svg>
                         </a>
+                        <a href="https://wa.me/923035598576?text=Hi%20Adrees%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+                            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <svg class="instagram" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5Z" />
+                            </svg>
+                        </a>
                     </div>
                 </div>
                 <div class="contact-portrait-wrap">
@@ -1456,7 +1775,7 @@
 
         const projects = [
             {
-                id: '1',
+                id: 'herd-erp',
                 category: 'erp',
                 name: 'Herd ERP',
                 company: 'ESS Earth Scan Systems',
@@ -1464,10 +1783,11 @@
                 summary: 'A livestock management ERP that helps dairy farms monitor animals, maintain health records, and manage daily farm operations.',
                 description: 'Herd ERP is a livestock management system created for dairy farms and their daily operations. I designed and developed the complete platform independently, including the front end, back end, research, workflows, and business logic. The system helps farms monitor their animals, maintain detailed health records, track livestock operations, and keep organized logs for repeatable daily tasks. It brings the essential records and activities of a dairy farm into one connected ERP platform.',
                 tech: ['Full-Stack Development', 'Research', 'Business Analysis', 'ERP Workflows'],
-                image: 'images/herd-erp.png'
+                image: 'images/herd-erp.png',
+                url:"https://demo.escan-systems.com/herderp",
             },
             {
-                id: '2',
+                id: 'crop-monitoring',
                 category: 'saas',
                 name: 'Crop Monitoring',
                 company: 'ESS Earth Scan Systems',
@@ -1475,7 +1795,8 @@
                 summary: 'A land and crop monitoring platform that helps farmers and land owners track field health from sowing through harvesting.',
                 description: 'Crop Monitoring is a land and crop management platform developed for farmers and land owners. At ESS Earth Scan Systems, I worked as a back-end developer on the product and supported the systems that allow users to mark their land, monitor field health, and follow crop activity throughout the complete cycle from sowing to harvesting. The platform helps users understand land conditions, manage field operations, and make better decisions using connected crop and land information.',
                 tech: ['Back-End Development', 'Field Operations', 'Land Monitoring', 'Crop Analytics'],
-                image: 'images/crop-monitoring.png'
+                image: 'images/crop-monitoring.png',
+                url:"https://crop-monitoring.escan-systems.com/v2",
             },
             {
                 id: 'herd-erp-ai-analyst',
@@ -1486,7 +1807,12 @@
                 summary: 'An AI assistant for livestock ERP users that answers text or voice questions using farm data across operations and finance.',
                 description: 'I developed an AI Analyst for a livestock ERP system that helps owners and administrators access farm insights through text or voice questions. Instead of navigating multiple modules and checking records manually, users can ask questions such as, “How much milk did animal CO-1 produce today?” or “How much feed was consumed?” The AI Analyst retrieves relevant ERP data and provides quick answers across animal management, milk production, inventory, warehouses, procurement, and finance, making farm monitoring and everyday decision-making faster and easier.',
                 tech: ['Next.js', 'Node.js', 'Redis', 'Tailwind CSS'],
-                image: 'images/herd-erp-ai-analyst.png'
+                image: 'images/herd-erp-ai-analyst.png',
+                screenshots: [
+                    { heading: 'AI Analyst Processing', image: 'images/herd-erp-ai-analyst-screenshots/ai-analyst-processing.png' },
+                    { heading: 'Low-Stock Product Results', image: 'images/herd-erp-ai-analyst-screenshots/low-stock-results.png' },
+                    { heading: 'Conversation History', image: 'images/herd-erp-ai-analyst-screenshots/conversation-history.png' }
+                ]
             },
             {
                 id: 'plant-disease-identification',
@@ -1508,6 +1834,22 @@
                 mission: 'Whether for a large farm, plant nursery, vegetable garden, or home plants, the app helps people understand plant health and take appropriate action. Its mission is to make AI accessible to farmers and plant owners, supporting healthier crops, smarter farming decisions, and sustainable agriculture.',
                 disclaimer: 'The application provides preliminary assessments and care suggestions, not confirmed professional diagnoses.',
                 tech: ['AI-Powered Assessment', 'Plant Care Recommendations', 'Assessment History'],
+                screenshots: [
+                    { heading: 'Onboarding: Spot the Problem', image: 'images/plant-disease-screenshots/onboarding-spot-the-problem.jpeg' },
+                    { heading: 'Onboarding: Save Your Checks', image: 'images/plant-disease-screenshots/onboarding-saved-checks.jpeg' },
+                    { heading: 'Onboarding: Simple Plant Checks', image: 'images/plant-disease-screenshots/onboarding-simple-plant-checks.jpeg' },
+                    { heading: 'Create Account', image: 'images/plant-disease-screenshots/create-account.jpeg' },
+                    { heading: 'Sign In', image: 'images/plant-disease-screenshots/sign-in.jpeg' },
+                    { heading: 'Plant Check Dashboard', image: 'images/plant-disease-screenshots/plant-check-dashboard.jpeg' },
+                    { heading: 'Capture a Leaf Photo', image: 'images/plant-disease-screenshots/capture-leaf-photo.jpeg' },
+                    { heading: 'Review Leaf Photos', image: 'images/plant-disease-screenshots/review-leaf-photos.jpeg' },
+                    { heading: 'Add a Leaf Photo', image: 'images/plant-disease-screenshots/add-leaf-photo.jpeg' },
+                    { heading: 'Assessment Results (Urdu)', image: 'images/plant-disease-screenshots/assessment-results-urdu.jpeg' },
+                    { heading: 'Assessment Results (English)', image: 'images/plant-disease-screenshots/assessment-results-english.jpeg' },
+                    { heading: 'Saved Plant Checks', image: 'images/plant-disease-screenshots/saved-plant-checks.jpeg' },
+                    { heading: 'Care Guidance (Urdu)', image: 'images/plant-disease-screenshots/care-guidance-urdu.jpeg' },
+                    { heading: 'Care Guidance (English)', image: 'images/plant-disease-screenshots/care-guidance-english.jpeg' }
+                ],
                 image: 'images/plant-disease-app.png'
             },
             {
@@ -1540,7 +1882,7 @@
                 image: 'images/saas-otp.png'
             },
             {
-                id: '3',
+                id: 'ess-website',
                 category: 'websites',
                 name: 'ESS Official Website',
                 company: 'ESS Earth Scan Systems',
@@ -1549,14 +1891,13 @@
                 description: 'I developed the official website for ESS Earth Scan Systems using WordPress. The website presents the company, its services, and its work in agricultural technology and land monitoring. It provides visitors with information about the company, its solutions, and its areas of expertise through a professional and user-friendly interface. The focus was on creating a clean website that represents the company professionally and makes its information easily accessible to potential customers.',
                 tech: [
                     'WordPress',
-                    'WordPress Development',
                     'Website Design',
                     'Responsive Web Design',
                     'Theme Customization',
-                    'Plugin Integration',
-                    'Website Development'
+                    'Plugin Integration'
                 ],
-                image: 'images/ess-website2.PNG'
+                image: 'images/ess-website2.PNG',
+                url:'https://escan-systems.com/',
             },
             {
                 id: 'sultan-graphics',
@@ -1569,13 +1910,12 @@
                 tech: [
                     'React',
                     'Tailwind CSS',
-                    'Frontend Developer',
                     'Website Design',
-                    'Responsive Web Design',
-                    'Website Development'
+                    'Responsive Web Design'
 
                 ],
-                image: 'images/sultan-graphics.png'
+                image: 'images/sultan-graphics.png',
+                url:"https://preview--sgi-creative-studio.lovable.app/"
             },
             {
                 id: 'estateflow-ai',
@@ -1588,12 +1928,25 @@
                 tech: [
                     'React',
                     'Tailwind CSS',
-                    'Frontend Developer',
                     'Website Design',
-                    'Responsive Web Design',
-                    'Website Development'
+                    'Responsive Web Design'
 
-                ], image: 'images/estateflow-ai.png'
+                ],
+                image: 'images/estateflow-ai.png',
+                screenshots: [
+                    { heading: 'Agency Dashboard', image: 'images/estateflow-ai-screenshots/agency-dashboard.png' },
+                    { heading: 'Leads', image: 'images/estateflow-ai-screenshots/leads.png' },
+                    { heading: 'Create Lead', image: 'images/estateflow-ai-screenshots/create-lead.png' },
+                    { heading: 'Properties', image: 'images/estateflow-ai-screenshots/properties.png' },
+                    { heading: 'Add Property', image: 'images/estateflow-ai-screenshots/add-property.png' },
+                    { heading: 'Appointments', image: 'images/estateflow-ai-screenshots/appointments.png' },
+                    { heading: 'Sales Pipeline', image: 'images/estateflow-ai-screenshots/sales-pipeline.png' },
+                    { heading: 'Tasks & Follow-ups', image: 'images/estateflow-ai-screenshots/tasks-follow-ups.png' },
+                    { heading: 'Documents', image: 'images/estateflow-ai-screenshots/documents.png' },
+                    { heading: 'Reports & Analytics', image: 'images/estateflow-ai-screenshots/reports-analytics.png' },
+                    { heading: 'Billing & Plans', image: 'images/estateflow-ai-screenshots/billing-plans.png' },
+                    { heading: 'Super Admin', image: 'images/estateflow-ai-screenshots/super-admin.png' }
+                ]
             },
             {
                 id: 'northbridge-recruitment',
@@ -1606,14 +1959,16 @@
                 tech: [
                     'React',
                     'Tailwind CSS',
-                    'Frontend Developer',
                     'Website Design',
-                    'Responsive Web Design',
-                    'Website Development'
+                    'Responsive Web Design'
 
-                ], image: 'images/northbridge-recruitment.png'
+                ],
+                 image: 'images/northbridge-recruitment.png',
+                 url:"https://northbridgerecruitmentuk.vercel.app/"
             }
         ];
+
+        let activeCategory = 'all';
 
         function setNavActive(label) {
             document.querySelectorAll('.nav a').forEach(function (link) {
@@ -1621,7 +1976,14 @@
             });
         }
 
+        // Every view change goes through the URL hash, so the back button,
+        // refresh and shared links all work.
+        function go(hash) {
+            if (location.hash === '#' + hash) { route(); } else { location.hash = hash; }
+        }
+
         function openWork() {
+            const wasOpen = workView.classList.contains('open');
             contactView.classList.remove('open');
             contactView.setAttribute('aria-hidden', 'true');
             workView.classList.add('open');
@@ -1629,7 +1991,7 @@
             projectDetail.classList.remove('open');
             projectDetail.setAttribute('aria-hidden', 'true');
             setNavActive('View my work');
-            workView.scrollTop = 0;
+            if (!wasOpen) workView.scrollTop = 0;
             document.body.style.overflow = 'hidden';
         }
 
@@ -1638,7 +2000,7 @@
             workView.setAttribute('aria-hidden', 'true');
             projectDetail.classList.remove('open');
             projectDetail.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
+            if (!contactView.classList.contains('open')) document.body.style.overflow = '';
             setNavActive('Home');
         }
 
@@ -1657,11 +2019,12 @@
         function closeContact() {
             contactView.classList.remove('open');
             contactView.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
+            if (!workView.classList.contains('open')) document.body.style.overflow = '';
             setNavActive('Home');
         }
 
         function openProject(project) {
+            document.title = project.name + ' | Muhammad Adrees';
             document.getElementById('detail-title').textContent = project.name;
             document.getElementById('detail-name').textContent = project.name;
             document.getElementById('detail-role').textContent = project.role;
@@ -1696,6 +2059,24 @@
             const detailImage = document.getElementById('detail-image');
             detailImage.src = project.image;
             detailImage.alt = project.name + ' project preview';
+            const screenshotGrid = document.getElementById('detail-screenshot-grid');
+            const screenshotSection = document.getElementById('detail-screenshots');
+            screenshotGrid.replaceChildren();
+            const screenshots = project.screenshots || [];
+            screenshots.forEach(function (screenshot) {
+                const figure = document.createElement('figure');
+                figure.className = 'project-screenshot';
+                const heading = document.createElement('h3');
+                heading.textContent = screenshot.heading;
+                const image = document.createElement('img');
+                image.src = screenshot.image;
+                image.alt = screenshot.heading + ' screen';
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                figure.append(heading, image);
+                screenshotGrid.appendChild(figure);
+            });
+            screenshotSection.hidden = screenshots.length === 0;
             const detailTech = document.getElementById('detail-tech');
             detailTech.replaceChildren();
             project.tech.forEach(function (tech) {
@@ -1703,6 +2084,14 @@
                 tag.textContent = tech;
                 detailTech.appendChild(tag);
             });
+            // Optional live link: add  url: 'https://...'  to a project to show it.
+            const detailLink = document.getElementById('detail-link');
+            if (project.url) {
+                detailLink.href = project.url;
+                detailLink.hidden = false;
+            } else {
+                detailLink.hidden = true;
+            }
             const relatedSection = document.getElementById('related-projects');
             const relatedList = document.getElementById('related-project-list');
             const relatedProjects = projects.filter(function (candidate) {
@@ -1719,28 +2108,32 @@
                 role.textContent = relatedProject.role;
                 button.append(name, role);
                 button.addEventListener('click', function () {
-                    openProject(relatedProject);
+                    go('project-' + relatedProject.id);
                 });
                 relatedList.appendChild(button);
             });
             relatedSection.hidden = relatedProjects.length === 0;
+
+            const index = projects.indexOf(project);
+            const prev = projects[index - 1];
+            const next = projects[index + 1];
+            const prevButton = document.getElementById('prev-project');
+            const nextButton = document.getElementById('next-project');
+            prevButton.hidden = !prev;
+            nextButton.hidden = !next;
+            if (prev) { prevButton.textContent = 'Previous: ' + prev.name; prevButton.onclick = function () { go('project-' + prev.id); }; }
+            if (next) { nextButton.textContent = 'Next: ' + next.name; nextButton.onclick = function () { go('project-' + next.id); }; }
+
             projectDetail.classList.add('open');
             projectDetail.setAttribute('aria-hidden', 'false');
             projectDetail.scrollTop = 0;
         }
 
-        projectButtons.forEach(function (button) {
-            button.addEventListener('click', function (event) {
-                event.preventDefault();
-                openWork();
-            });
-        });
-
         function renderProjects(category) {
             const grid = document.querySelector('.projects-grid');
             const template = document.getElementById('project-card-template');
             const matchingProjects = projects.filter(function (project) {
-                return project.category === category;
+                return category === 'all' || project.category === category;
             });
             grid.replaceChildren();
             matchingProjects.forEach(function (project) {
@@ -1749,65 +2142,120 @@
                 const openButton = card.querySelector('.open-project');
                 image.src = project.image;
                 image.alt = project.name + ' project preview';
+                image.loading = 'lazy';
+                image.decoding = 'async';
                 card.querySelector('h3').textContent = project.name;
                 card.querySelector('.project-role').textContent = project.role;
                 card.querySelector('.project-company').textContent = project.company;
                 card.querySelector('.project-card-body p').textContent = project.summary;
+                const liveLink = card.querySelector('.project-live-link');
+                if (project.url) {
+                    liveLink.href = project.url;
+                    liveLink.hidden = false;
+                }
+                liveLink.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                });
+                const tags = card.querySelector('.project-tags');
+                project.tech.slice(0, 3).forEach(function (tech) {
+                    const tag = document.createElement('span');
+                    tag.textContent = tech;
+                    tags.appendChild(tag);
+                });
                 openButton.setAttribute('aria-label', 'Open ' + project.name + ' details');
-                openButton.addEventListener('click', function () {
-                    openProject(project);
+                openButton.addEventListener('click', function (event) {
+                    event.stopPropagation();
+                    go('project-' + project.id);
+                });
+                card.classList.add('is-clickable');
+                card.addEventListener('click', function () {
+                    go('project-' + project.id);
                 });
                 grid.appendChild(card);
             });
             document.querySelector('.work-empty').classList.toggle('show', matchingProjects.length === 0);
         }
 
-        document.querySelectorAll('.work-tab').forEach(function (tab) {
-            tab.addEventListener('click', function () {
-                document.querySelectorAll('.work-tab').forEach(function (item) {
-                    item.classList.remove('active');
-                    item.setAttribute('aria-selected', 'false');
-                });
-                tab.classList.add('active');
-                tab.setAttribute('aria-selected', 'true');
-                renderProjects(tab.dataset.category);
+        function selectCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.work-tab').forEach(function (item) {
+                const isActive = item.dataset.category === category;
+                item.classList.toggle('active', isActive);
+                item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            renderProjects(category);
+        }
+
+        function route() {
+            const hash = location.hash.replace('#', '');
+            if (hash.indexOf('project-') === 0) {
+                const project = projects.find(function (item) { return 'project-' + item.id === hash; });
+                if (project) {
+                    if (!workView.classList.contains('open')) openWork();
+                    openProject(project);
+                    return;
+                }
+            }
+            document.title = baseTitle;
+            if (hash === 'projects') { openWork(); return; }
+            if (hash === 'contact') { openContact(); return; }
+            closeWork();
+            closeContact();
+        }
+
+        const baseTitle = document.title;
+
+        projectButtons.forEach(function (button) {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                go('projects');
             });
         });
 
-        renderProjects('websites');
+        document.querySelectorAll('[data-service]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                selectCategory(link.dataset.service);
+                go('projects');
+            });
+        });
+
+        document.querySelectorAll('.work-tab').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                selectCategory(tab.dataset.category);
+            });
+        });
 
         document.querySelector('[data-close-detail]').addEventListener('click', function () {
-            projectDetail.classList.remove('open');
-            projectDetail.setAttribute('aria-hidden', 'true');
+            go('projects');
         });
 
         document.querySelector('[data-home]').addEventListener('click', function (event) {
             event.preventDefault();
-            closeWork();
-            closeContact();
-            setNavActive('Home');
+            go('home');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         document.querySelectorAll('[data-contact]').forEach(function (link) {
             link.addEventListener('click', function (event) {
                 event.preventDefault();
-                openContact();
+                go('contact');
             });
         });
 
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 if (projectDetail.classList.contains('open')) {
-                    projectDetail.classList.remove('open');
-                    projectDetail.setAttribute('aria-hidden', 'true');
-                } else if (contactView.classList.contains('open')) {
-                    closeContact();
-                } else if (workView.classList.contains('open')) {
-                    closeWork();
+                    go('projects');
+                } else if (contactView.classList.contains('open') || workView.classList.contains('open')) {
+                    go('home');
                 }
             }
         });
+
+        window.addEventListener('hashchange', route);
+        selectCategory('all');
+        route();
     </script>
 </body>
 
