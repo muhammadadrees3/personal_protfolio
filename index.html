@@ -348,7 +348,18 @@
 
         .work-topbar h2 {
             font-family: var(--head);
-            font-size: 1.05rem
+            font-size: 1.05rem;
+            min-width: 0
+        }
+
+        .work-view > .work-topbar,
+        .contact-view > .work-topbar {
+            display: none
+        }
+
+        .project-detail > .work-topbar .icon-btn {
+            flex: 0 0 44px;
+            margin-left: 12px
         }
 
         .icon-btn {
@@ -373,7 +384,7 @@
         .work-content {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 20px 28px 28px
+            padding: 80px 28px 28px
         }
 
         .contact-content {
@@ -1011,10 +1022,18 @@
                 padding: 10px 16px
             }
 
+            .project-detail > .work-topbar {
+                padding: calc(72px + env(safe-area-inset-top, 0px)) 16px 10px
+            }
+
             .work-content,
             .detail-content,
             .contact-content {
                 padding: 16px 16px 32px
+            }
+
+            .work-content {
+                padding-top: 80px
             }
 
             .projects-grid {
@@ -1039,6 +1058,23 @@
         }
 
         @media (max-width:560px) {
+            .nav {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                width: min(360px, calc(100% - 16px));
+                max-width: none;
+                box-sizing: border-box;
+                gap: 4px;
+                padding: 4px
+            }
+
+            .nav a {
+                min-width: 0;
+                padding: 9px clamp(4px, 1.5vw, 8px);
+                font-size: clamp(.62rem, 3.2vw, .78rem);
+                text-align: center
+            }
+
             .projects-grid {
                 grid-template-columns: 1fr
             }
@@ -1062,17 +1098,19 @@
 
         @media (max-width:720px) {
             .contact-view {
-                overflow: hidden
+                overflow-x: hidden;
+                overflow-y: auto
             }
 
             .contact-content {
-                height: calc(100svh - 56px);
-                padding: 6px 16px
+                min-height: 100svh;
+                height: auto;
+                padding: calc(72px + env(safe-area-inset-top, 0px)) 16px 24px
             }
 
             .contact-layout {
-                height: 100%;
-                min-height: 0;
+                height: auto;
+                min-height: calc(100svh - 120px);
                 grid-template-columns: 1fr;
                 gap: clamp(4px, 1vh, 8px);
                 align-content: center
@@ -1131,7 +1169,6 @@
 
         @media (max-height:640px) {
             .contact-content {
-                padding-top: 8px;
                 padding-bottom: 8px
             }
 
@@ -1262,7 +1299,7 @@
             }
 
             .contact-content {
-                height: calc(100svh - 56px);
+                height: 100svh;
                 padding: clamp(10px, 2vh, 22px) 28px
             }
 
